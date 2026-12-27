@@ -1,8 +1,514 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Clinic Tokens</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Tokens</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1c2733;
+      --muted: #5d6b7a;
+      --border: #d9e2ec;
+      --primary: #1f6feb;
+      --primary-dark: #1558c0;
+      --call: #0f9d76;
+      --call-dark: #0b7d5e;
+      --danger: #d64545;
+      --danger-dark: #b23636;
+      --waiting-bg: #fff4d6;
+      --waiting-text: #8a5a00;
+      --called-bg: #dcf7ec;
+      --called-text: #0b6b4f;
+      --cancelled-bg: #fde2e1;
+      --cancelled-text: #9b2c2c;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    .limit-badge {
+      margin: 0;
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .field input:focus {
+      outline: 2px solid rgba(31, 111, 235, 0.35);
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: var(--primary);
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(31, 111, 235, 0.4);
+      outline-offset: 2px;
+    }
+
+    .btn-call { background: var(--call); }
+    .btn-call:hover { background: var(--call-dark); }
+
+    .btn-danger { background: var(--danger); }
+    .btn-danger:hover { background: var(--danger-dark); }
+
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+
+    .message {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      overflow-wrap: anywhere;
+    }
+
+    .message-success {
+      background: var(--called-bg);
+      color: var(--called-text);
+      border-color: #a9e5c9;
+    }
+
+    .message-error {
+      background: var(--cancelled-bg);
+      color: var(--cancelled-text);
+      border-color: #f3b5b4;
+    }
+
+    .queue-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .queue-head h2 { margin: 0; }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: #f9fbfd;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat strong { font-size: 1.45rem; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .token-cell { font-weight: 700; }
+
+    .status {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .status-waiting { background: var(--waiting-bg); color: var(--waiting-text); }
+    .status-called { background: var(--called-bg); color: var(--called-text); }
+    .status-cancelled { background: var(--cancelled-bg); color: var(--cancelled-text); }
+
+    .muted { color: var(--muted); }
+
+    .empty-state {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 720px) {
+      .booking-form { grid-template-columns: 1fr; }
+      .summary { grid-template-columns: repeat(2, 1fr); }
+      .booking-form .btn { width: 100%; }
+      .queue-head .btn { width: 100%; }
+    }
+  </style>
+</head>
 <body>
-  <h1>Clinic Tokens</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1>Clinic Tokens</h1>
+        <p class="subtitle">Book a token, cancel a waiting token, or call the next patient.</p>
+      </div>
+      <p class="limit-badge">Daily limit: <strong id="dailyLimit">20</strong> patients</p>
+    </header>
+
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section class="card" aria-labelledby="bookingHeading">
+      <h2 id="bookingHeading">Book a Token</h2>
+      <form id="bookingForm" class="booking-form" novalidate>
+        <div class="field">
+          <label for="patientName">Patient name</label>
+          <input id="patientName" name="name" type="text" placeholder="e.g. Ali Khan" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="patientPhone">Phone number</label>
+          <input id="patientPhone" name="phone" type="tel" placeholder="e.g. 0300-1234567" autocomplete="off">
+        </div>
+        <button type="submit" class="btn" id="bookBtn">Book Token</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="queueHeading">
+      <div class="queue-head">
+        <h2 id="queueHeading">Queue</h2>
+        <button type="button" class="btn btn-call" id="callNextBtn">Call Next Patient</button>
+      </div>
+      <div class="summary">
+        <div class="stat">
+          <span class="stat-label">Waiting</span>
+          <strong id="waitingCount">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Called</span>
+          <strong id="calledCount">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Cancelled</span>
+          <strong id="cancelledCount">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Remaining today</span>
+          <strong id="remainingCount">20</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="tokensHeading">
+      <h2 id="tokensHeading">All Tokens</h2>
+      <div class="table-wrap" id="tableWrap" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Token</th>
+              <th scope="col">Name</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Status</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="tokenTableBody"></tbody>
+        </table>
+      </div>
+      <p class="empty-state" id="emptyState">No tokens booked yet.</p>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "clinicTokens";
+      var DAILY_LIMIT = 20;
+
+      // R7: read saved tokens safely. Missing or corrupt data starts an empty list.
+      function loadSavedTokens() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+          return [];
+        }
+      }
+
+      // R7: save token data after every successful operation.
+      function saveTokens(tokens) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tokens));
+        } catch (error) {
+          console.error("Could not save clinic tokens:", error);
+        }
+      }
+
+      var clinic = createClinic({ limit: DAILY_LIMIT, tokens: loadSavedTokens() });
+
+      var elements = {
+        dailyLimit: document.getElementById("dailyLimit"),
+        message: document.getElementById("message"),
+        form: document.getElementById("bookingForm"),
+        nameInput: document.getElementById("patientName"),
+        phoneInput: document.getElementById("patientPhone"),
+        callNextBtn: document.getElementById("callNextBtn"),
+        waitingCount: document.getElementById("waitingCount"),
+        calledCount: document.getElementById("calledCount"),
+        cancelledCount: document.getElementById("cancelledCount"),
+        remainingCount: document.getElementById("remainingCount"),
+        tableWrap: document.getElementById("tableWrap"),
+        tableBody: document.getElementById("tokenTableBody"),
+        emptyState: document.getElementById("emptyState")
+      };
+
+      function showMessage(text, type) {
+        elements.message.textContent = text;
+        elements.message.className = "message " + (type === "error" ? "message-error" : "message-success");
+        elements.message.hidden = false;
+      }
+
+      function statusLabel(status) {
+        return status.charAt(0).toUpperCase() + status.slice(1);
+      }
+
+      function render() {
+        var tokens = clinic.getTokens();
+        var counts = { waiting: 0, called: 0, cancelled: 0 };
+
+        tokens.forEach(function (item) {
+          if (counts.hasOwnProperty(item.status)) counts[item.status] += 1;
+        });
+
+        elements.waitingCount.textContent = String(counts.waiting);
+        elements.calledCount.textContent = String(counts.called);
+        elements.cancelledCount.textContent = String(counts.cancelled);
+        elements.remainingCount.textContent = String(
+          Math.max(0, DAILY_LIMIT - (counts.waiting + counts.called))
+        );
+
+        elements.tableBody.textContent = "";
+        tokens.forEach(function (item) {
+          var row = document.createElement("tr");
+
+          var tokenCell = document.createElement("td");
+          tokenCell.className = "token-cell";
+          tokenCell.textContent = String(item.token);
+          row.appendChild(tokenCell);
+
+          var nameCell = document.createElement("td");
+          nameCell.textContent = item.name;
+          row.appendChild(nameCell);
+
+          var phoneCell = document.createElement("td");
+          phoneCell.textContent = item.phone;
+          row.appendChild(phoneCell);
+
+          var statusCell = document.createElement("td");
+          var badge = document.createElement("span");
+          badge.className = "status status-" + item.status;
+          badge.textContent = statusLabel(item.status);
+          statusCell.appendChild(badge);
+          row.appendChild(statusCell);
+
+          var actionCell = document.createElement("td");
+          if (item.status === "waiting") {
+            var cancelButton = document.createElement("button");
+            cancelButton.type = "button";
+            cancelButton.className = "btn btn-danger btn-small";
+            cancelButton.setAttribute("data-action", "cancel");
+            cancelButton.setAttribute("data-token", String(item.token));
+            cancelButton.setAttribute("aria-label", "Cancel token " + item.token);
+            cancelButton.textContent = "Cancel";
+            actionCell.appendChild(cancelButton);
+          } else {
+            var placeholder = document.createElement("span");
+            placeholder.className = "muted";
+            placeholder.textContent = "\u2014";
+            actionCell.appendChild(placeholder);
+          }
+          row.appendChild(actionCell);
+
+          elements.tableBody.appendChild(row);
+        });
+
+        elements.tableWrap.hidden = tokens.length === 0;
+        elements.emptyState.hidden = tokens.length > 0;
+      }
+
+      // Booking form -> book()
+      elements.form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var name = elements.nameInput.value.trim();
+        var phone = elements.phoneInput.value.trim();
+        var result = clinic.book({ name: name, phone: phone });
+
+        if (!result.ok) {
+          showMessage(result.error, "error");
+          return;
+        }
+
+        saveTokens(clinic.getTokens());
+        elements.form.reset();
+        render();
+        showMessage("Token " + result.token + " booked for " + name + ".", "success");
+        elements.nameInput.focus();
+      });
+
+      // Cancel button in the token table -> cancel(token)
+      elements.tableBody.addEventListener("click", function (event) {
+        var button = event.target.closest("button[data-action='cancel']");
+        if (!button) return;
+
+        var token = Number(button.getAttribute("data-token"));
+        var result = clinic.cancel(token);
+
+        if (!result.ok) {
+          showMessage(result.error, "error");
+          return;
+        }
+
+        saveTokens(clinic.getTokens());
+        render();
+        showMessage("Token " + token + " has been cancelled.", "success");
+      });
+
+      // Call Next button -> callNext()
+      elements.callNextBtn.addEventListener("click", function () {
+        var result = clinic.callNext();
+
+        if (!result.ok) {
+          showMessage(result.error, "error");
+          return;
+        }
+
+        saveTokens(clinic.getTokens());
+        render();
+        showMessage("Now calling token " + result.token + ".", "success");
+      });
+
+      elements.dailyLimit.textContent = String(DAILY_LIMIT);
+      render();
+    })();
+  </script>
 </body>
 </html>

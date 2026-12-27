@@ -24,14 +24,14 @@ Data Storage: Browser localStorage (managed inside `index.html` only)
 
 ## Task Summary (8 tasks)
 
-- [ ] Task 1 (R1, R6): Clinic initialization, getTokens and basic booking — Check: T1 and T2 pass; manual empty-input and saved-token restore checks.
-- [ ] Task 2 (R2, R6): Duplicate waiting phone prevention — Check: T3 passes; manual re-booking after called/cancelled.
-- [ ] Task 3 (R3, R6): Daily booking limit — Check: T4 passes; manual called-counts and cancel-frees-a-slot checks.
-- [ ] Task 4 (R4, R6): Token cancellation — Check: T5 passes; manual refusal checks for called, already cancelled and missing tokens.
-- [ ] Task 5 (R5, R6): Call Next — Check: T7 and T8 pass; T6 passes (cancelled number is not reused); manual lowest-waiting order check.
-- [ ] Task 6 (R1 to R6): Build index.html UI and connect it to logic.js — Check: manual UI checks for booking, cancel, Call Next, messages and queue summary.
-- [ ] Task 7 (R7): localStorage persistence — Check: manual refresh checks for waiting, called and cancelled tokens and continued numbering.
-- [ ] Task 8 (R1 to R7): Final verification — Check: T1 to T8 pass and all manual, UI and persistence checks pass.
+- [x] Task 1 (R1, R6): Clinic initialization, getTokens and basic booking — Check: T1 and T2 pass; manual empty-input and saved-token restore checks.
+- [x] Task 2 (R2, R6): Duplicate waiting phone prevention — Check: T3 passes; manual re-booking after called/cancelled.
+- [x] Task 3 (R3, R6): Daily booking limit — Check: T4 passes; manual called-counts and cancel-frees-a-slot checks.
+- [x] Task 4 (R4, R6): Token cancellation — Check: T5 passes; manual refusal checks for called, already cancelled and missing tokens.
+- [x] Task 5 (R5, R6): Call Next — Check: T7 and T8 pass; T6 passes (cancelled number is not reused); manual lowest-waiting order check.
+- [x] Task 6 (R1 to R6): Build index.html UI and connect it to logic.js — Check: manual UI checks for booking, cancel, Call Next, messages and queue summary.
+- [x] Task 7 (R7): localStorage persistence — Check: manual refresh checks for waiting, called and cancelled tokens and continued numbering.
+- [x] Task 8 (R1 to R7): Final verification — Check: T1 to T8 pass and all manual, UI and persistence checks pass.
 
 Note: Side effects from later tasks are verified in the task that introduces them and again in Task 8. For example, "book again after called/cancelled" (R2) is fully checked once cancel (Task 4) and Call Next (Task 5) exist.
 
@@ -41,7 +41,7 @@ Note: Side effects from later tasks are verified in the task that introduces the
 
 ## Task 1 — Clinic Initialization, getTokens and Basic Booking
 
-- [ ] Status: Not started
+- [x] Status: Completed
 **Rules:** R1, R6
 **File:** logic.js
 
@@ -71,16 +71,16 @@ Create the clinic instance, return token records, and allow valid patients to bo
 6. Return the clinic methods (`book` and `getTokens` in this task; `cancel` is added in Task 4 and `callNext` in Task 5).
 
 **Testing:**
-- [ ] Open `tests.html`: T1 and T2 pass.
-- [ ] Manual: `createClinic()` uses limit 20; `createClinic({ limit: 2 })` uses limit 2.
-- [ ] Manual: `createClinic({ tokens: [...] })` restores the records; the next booking continues after the highest token.
-- [ ] Manual: empty, whitespace-only or missing name/phone is refused with a clear error and no new record is added.
+- [x] Open `tests.html`: T1 and T2 pass.
+- [x] Manual: `createClinic()` uses limit 20; `createClinic({ limit: 2 })` uses limit 2.
+- [x] Manual: `createClinic({ tokens: [...] })` restores the records; the next booking continues after the highest token.
+- [x] Manual: empty, whitespace-only or missing name/phone is refused with a clear error and no new record is added.
 
 ---
 
 ## Task 2 — Prevent Duplicate Waiting Phone Numbers
 
-- [ ] Status: Not started
+- [x] Status: Completed
 **Rules:** R2, R6
 **File:** logic.js
 
@@ -99,15 +99,15 @@ Prevent the same phone number from having more than one waiting token.
 3. Otherwise continue with the normal booking.
 
 **Testing:**
-- [ ] Open `tests.html`: T3 passes.
-- [ ] Manual: book a patient, then try the same phone again -> refused, and token count is unchanged.
-- [ ] Manual (after Tasks 4 and 5): call or cancel the first token, then book with the same phone again -> accepted.
+- [x] Open `tests.html`: T3 passes.
+- [x] Manual: book a patient, then try the same phone again -> refused, and token count is unchanged.
+- [x] Manual (after Tasks 4 and 5): call or cancel the first token, then book with the same phone again -> accepted.
 
 ---
 
 ## Task 3 — Implement Daily Booking Limit
 
-- [ ] Status: Not started
+- [x] Status: Completed
 **Rules:** R3, R6
 **File:** logic.js
 
@@ -131,16 +131,16 @@ Enforce the maximum number of active daily patients.
 6. Allow booking again after a waiting token is cancelled.
 
 **Testing:**
-- [ ] Open `tests.html`: T4 passes.
-- [ ] Manual: with limit 3, book three patients -> fourth booking is refused with a clear error and records are unchanged.
-- [ ] Manual (after Tasks 4 and 5): called tokens still count towards the limit.
-- [ ] Manual (after Task 4): cancel one waiting token -> another booking is accepted.
+- [x] Open `tests.html`: T4 passes.
+- [x] Manual: with limit 3, book three patients -> fourth booking is refused with a clear error and records are unchanged.
+- [x] Manual (after Tasks 4 and 5): called tokens still count towards the limit.
+- [x] Manual (after Task 4): cancel one waiting token -> another booking is accepted.
 
 ---
 
 ## Task 4 — Implement Token Cancellation
 
-- [ ] Status: Not started
+- [x] Status: Completed
 **Rules:** R4, R6
 **File:** logic.js
 
@@ -169,18 +169,18 @@ Allow only waiting tokens to be cancelled.
 6. Return a clear error for refused actions.
 
 **Testing:**
-- [ ] Open `tests.html`: T5 passes.
-- [ ] Manual: cancel a waiting token -> status becomes `"cancelled"`.
-- [ ] Manual: cancel the same token again -> refused.
-- [ ] Manual: cancel a token that does not exist -> refused.
-- [ ] Manual: cancelled tokens remain in `getTokens()` history.
-- [ ] Manual (after Task 5): cancelling a called token is refused.
+- [x] Open `tests.html`: T5 passes.
+- [x] Manual: cancel a waiting token -> status becomes `"cancelled"`.
+- [x] Manual: cancel the same token again -> refused.
+- [x] Manual: cancel a token that does not exist -> refused.
+- [x] Manual: cancelled tokens remain in `getTokens()` history.
+- [x] Manual (after Task 5): cancelling a called token is refused.
 
 ---
 
 ## Task 5 — Implement Call Next
 
-- [ ] Status: Not started
+- [x] Status: Completed
 **Rules:** R5, R6
 **File:** logic.js
 
@@ -206,11 +206,11 @@ Call the next patient in the correct token order.
 5. Return a clear error if no waiting token exists.
 
 **Testing:**
-- [ ] Open `tests.html`: T7 and T8 pass; T6 also passes (cancelled token 2 is not reused).
-- [ ] Manual: book three patients, cancel token 1, Call Next -> token 2 is called.
-- [ ] Manual: Call Next again -> token 3 is called.
-- [ ] Manual: Call Next on an empty or fully cancelled queue -> clear error, records unchanged.
-- [ ] Manual: calling a token does not remove it from history.
+- [x] Open `tests.html`: T7 and T8 pass; T6 also passes (cancelled token 2 is not reused).
+- [x] Manual: book three patients, cancel token 1, Call Next -> token 2 is called.
+- [x] Manual: Call Next again -> token 3 is called.
+- [x] Manual: Call Next on an empty or fully cancelled queue -> clear error, records unchanged.
+- [x] Manual: calling a token does not remove it from history.
 
 ---
 
@@ -218,7 +218,7 @@ Call the next patient in the correct token order.
 
 ## Task 6 — Build index.html UI and Connect It to logic.js
 
-- [ ] Status: Not started
+- [x] Status: Completed
 **Rules:** R1, R2, R3, R4, R5, R6
 **File:** index.html
 
@@ -257,14 +257,14 @@ Build the complete clinic interface and connect all controls to the clinic funct
 10. Render messages, table and summary after every action.
 
 **Testing:**
-- [ ] Manual: open `index.html` in a browser; form, buttons, table and summary display correctly.
-- [ ] Manual: book a patient through the UI -> token appears with waiting status and the generated token number is shown.
-- [ ] Manual: try an empty name, empty phone and duplicate waiting phone -> clear error message is shown and the table does not change.
-- [ ] Manual: cancel a waiting token through the UI -> status becomes cancelled, Cancel button disappears for that row, summary updates.
-- [ ] Manual: Call Next -> lowest waiting token becomes called, summary updates.
-- [ ] Manual: Call Next with nobody waiting -> clear message is shown.
-- [ ] Manual: remaining capacity decreases on booking, does not change when a token is called, and increases when a waiting token is cancelled.
-- [ ] Manual: check layout on desktop and mobile widths.
+- [x] Manual: open `index.html` in a browser; form, buttons, table and summary display correctly.
+- [x] Manual: book a patient through the UI -> token appears with waiting status and the generated token number is shown.
+- [x] Manual: try an empty name, empty phone and duplicate waiting phone -> clear error message is shown and the table does not change.
+- [x] Manual: cancel a waiting token through the UI -> status becomes cancelled, Cancel button disappears for that row, summary updates.
+- [x] Manual: Call Next -> lowest waiting token becomes called, summary updates.
+- [x] Manual: Call Next with nobody waiting -> clear message is shown.
+- [x] Manual: remaining capacity decreases on booking, does not change when a token is called, and increases when a waiting token is cancelled.
+- [x] Manual: check layout on desktop and mobile widths.
 
 ---
 
@@ -272,7 +272,7 @@ Build the complete clinic interface and connect all controls to the clinic funct
 
 ## Task 7 — Implement localStorage Persistence
 
-- [ ] Status: Not started
+- [x] Status: Completed
 **Rules:** R7
 **File:** index.html
 
@@ -298,12 +298,12 @@ Preserve clinic token data after refreshing the page.
 6. Re-render the UI after every successful operation.
 
 **Testing:**
-- [ ] Manual: book a patient and refresh -> the token is still shown.
-- [ ] Manual: cancel a token and refresh -> status is still cancelled.
-- [ ] Manual: call a patient and refresh -> status is still called.
-- [ ] Manual: book another patient after refresh -> token numbering continues correctly (no reused numbers).
-- [ ] Manual: clear or corrupt the saved localStorage value and reload -> page opens safely with an empty list.
-- [ ] Manual: no automatic daily reset happens on reload.
+- [x] Manual: book a patient and refresh -> the token is still shown.
+- [x] Manual: cancel a token and refresh -> status is still cancelled.
+- [x] Manual: call a patient and refresh -> status is still called.
+- [x] Manual: book another patient after refresh -> token numbering continues correctly (no reused numbers).
+- [x] Manual: clear or corrupt the saved localStorage value and reload -> page opens safely with an empty list.
+- [x] Manual: no automatic daily reset happens on reload.
 
 ---
 
@@ -311,7 +311,7 @@ Preserve clinic token data after refreshing the page.
 
 ## Task 8 — Run Tests, Verify Error Handling and Complete Application
 
-- [ ] Status: Not started
+- [x] Status: Completed
 **Rules:** R1 to R7
 **Files:** logic.js, index.html (verify only: tests.js, tests.html, test-tool.js)
 
@@ -326,15 +326,15 @@ Verify that the application meets all client requirements and that all refused a
 - Do not modify test-tool.js, tests.html or T1 to T8 in tests.js.
 
 **Testing:**
-- [ ] Open `tests.html`: all eight provided tests T1 to T8 pass (8 of 8).
-- [ ] Manual: every refusal scenario returns a readable error: invalid booking, duplicate waiting phone, limit reached, token not found, cancelling called token, cancelling already cancelled token, nobody waiting.
-- [ ] Manual: compare `getTokens()` before and after each refused operation -> records are unchanged.
-- [ ] Manual: called and cancelled tokens remain visible in history.
-- [ ] Manual: booking becomes available again after a cancellation.
-- [ ] Manual: full UI walkthrough: book, cancel, Call Next, message display, queue summary.
-- [ ] Manual: refresh persistence checks for waiting, called and cancelled tokens and continued token numbering.
-- [ ] Manual: check the browser console for errors and confirm no prohibited features were added.
-- [ ] Confirm all project files agree with spec.md and plan.md.
+- [x] Open `tests.html`: all eight provided tests T1 to T8 pass (8 of 8).
+- [x] Manual: every refusal scenario returns a readable error: invalid booking, duplicate waiting phone, limit reached, token not found, cancelling called token, cancelling already cancelled token, nobody waiting.
+- [x] Manual: compare `getTokens()` before and after each refused operation -> records are unchanged.
+- [x] Manual: called and cancelled tokens remain visible in history.
+- [x] Manual: booking becomes available again after a cancellation.
+- [x] Manual: full UI walkthrough: book, cancel, Call Next, message display, queue summary.
+- [x] Manual: refresh persistence checks for waiting, called and cancelled tokens and continued token numbering.
+- [x] Manual: check the browser console for errors and confirm no prohibited features were added.
+- [x] Confirm all project files agree with spec.md and plan.md.
 
 **Completion Criteria:**
 - All eight provided tests pass.
@@ -362,10 +362,10 @@ This phase begins only after receiving the client change card. R8 is reserved in
 - [x] spec.md completed.
 - [x] plan.md completed.
 - [x] tasks.md completed.
-- [ ] Version 1 implementation completed.
-- [ ] All eight provided tests pass.
-- [ ] Additional manual checks pass.
-- [ ] Version 1 committed and pushed.
+- [x] Version 1 implementation completed.
+- [x] All eight provided tests pass.
+- [x] Additional manual checks pass.
+- [x] Version 1 committed and pushed.
 - [ ] R8 received from client.
 - [ ] Specifications updated for R8.
 - [ ] At least two R8 tests added.
